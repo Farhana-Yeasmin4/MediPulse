@@ -95,7 +95,7 @@ export default function Home() {
         <div className="container hero__grid">
           <div>
             <h1>Expert treatment abroad, with care at every step.</h1>
-            <p className="hero__bn">সঠিক হাসপাতাল, সঠিক বিশেষজ্ঞ — চিকিৎসার প্রতিটি ধাপে আমরা পাশে।</p>
+            <p className="hero__tagline">The right hospital and specialist, with our team beside you from first report to follow-up.</p>
             <p className="hero__text">
               Send us the patient’s medical reports. We find the right specialist at accredited hospitals in India, Thailand, Turkey, Malaysia and Singapore, and a coordinator supports you through treatment, recovery and follow-up.
             </p>
