@@ -1,3 +1,4 @@
+import { asset } from '../asset';
 // Indicative travel facts for patients flying from Dhaka. Confirm before publishing.
 export const destinations = [
   {
@@ -5,7 +6,7 @@ export const destinations = [
     name: 'India',
     code: 'DEL',
     flag: 'in',
-    image: '/images/cities/india.jpg',
+    image: asset('/images/cities/india.jpg'),
     flight: '1–2.5 hrs direct',
     visa: '3–5 working days',
     visaType: 'Medical visa (MV) + attendant visa (MX)',
@@ -25,7 +26,7 @@ export const destinations = [
     name: 'Thailand',
     code: 'BKK',
     flag: 'th',
-    image: '/images/cities/thailand.jpg',
+    image: asset('/images/cities/thailand.jpg'),
     flight: '2.5 hrs direct',
     visa: '5–7 working days',
     visaType: 'Non-immigrant medical visa',
@@ -45,7 +46,7 @@ export const destinations = [
     name: 'Turkey',
     code: 'IST',
     flag: 'tr',
-    image: '/images/cities/turkey.jpg',
+    image: asset('/images/cities/turkey.jpg'),
     flight: '8–10 hrs, one stop',
     visa: '5–10 working days',
     visaType: 'Medical visa',
@@ -65,7 +66,7 @@ export const destinations = [
     name: 'Malaysia',
     code: 'KUL',
     flag: 'my',
-    image: '/images/cities/malaysia.jpg',
+    image: asset('/images/cities/malaysia.jpg'),
     flight: '3.5–4 hrs direct',
     visa: '3–5 working days (eVISA)',
     visaType: 'eVISA for medical treatment',
@@ -85,7 +86,7 @@ export const destinations = [
     name: 'Singapore',
     code: 'SIN',
     flag: 'sg',
-    image: '/images/cities/singapore.jpg',
+    image: asset('/images/cities/singapore.jpg'),
     flight: '4 hrs direct',
     visa: '3–5 working days',
     visaType: 'Visit visa for medical treatment',

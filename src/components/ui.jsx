@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { asset } from '../asset';
 import {
   Ambulance,
   BadgeCheck,
@@ -116,5 +117,5 @@ export const initials = (name) =>
     .join('');
 
 export function Flag({ code }) {
-  return <img className="flag" src={`/images/flags/${code}.svg`} alt="" width="20" height="14" />;
+  return <img className="flag" src={asset(`/images/flags/${code}.svg`)} alt="" width="20" height="14" />;
 }

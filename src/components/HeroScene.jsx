@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { asset } from '../asset';
 
 /*
   Hero background: real photos that crossfade with a slow zoom, telling the
@@ -6,10 +7,10 @@ import { useEffect, useState } from 'react';
   attribution required). Replace them with MediPulse's own photos when available.
 */
 const SLIDES = [
-  { src: '/images/hero/consultation.jpg', caption: 'Specialists review your reports and scans', position: '50% 30%' },
-  { src: '/images/hero/surgery.jpg', caption: 'Treatment at accredited hospitals', position: '50% 45%' },
-  { src: '/images/hero/recovery.jpg', caption: 'Care and support through recovery', position: '35% 50%' },
-  { src: '/images/hero/follow-up.jpg', caption: 'Follow-up checks once you are home', position: '60% 30%' },
+  { src: asset('/images/hero/consultation.jpg'), caption: 'Specialists review your reports and scans', position: '50% 30%' },
+  { src: asset('/images/hero/surgery.jpg'), caption: 'Treatment at accredited hospitals', position: '50% 45%' },
+  { src: asset('/images/hero/recovery.jpg'), caption: 'Care and support through recovery', position: '35% 50%' },
+  { src: asset('/images/hero/follow-up.jpg'), caption: 'Follow-up checks once you are home', position: '60% 30%' },
 ];
 const DURATION = 6500;
 

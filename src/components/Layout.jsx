@@ -4,11 +4,12 @@ import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { nav, site, whatsappLink } from '../data/site';
 import { useQuote } from './quoteStore';
 import { WhatsAppIcon } from './ui';
+import { asset } from '../asset';
 
 function Brand() {
   return (
     <Link to="/" className="brand" aria-label="MediPulse Worldwide home">
-      <img src="/images/medipulse-logo.jpg" alt="" width="44" height="44" />
+      <img src={asset('/images/medipulse-logo.jpg')} alt="" width="44" height="44" />
       <span className="brand__name">
         MediPulse
         <span className="brand__sub">Worldwide medical travel</span>
