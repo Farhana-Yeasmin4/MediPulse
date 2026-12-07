@@ -1167,6 +1167,117 @@ p {
   margin-top: 0.6rem;
   display: block;
 }
+.spec__img {
+  display: block;
+  width: calc(100% + 2.6rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin: -1.25rem -1.3rem 1rem;
+  background: var(--mist);
+}
+button.spec {
+  /* buttons centre their content vertically; start it at the top so photos line up */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  border-top: 0;
+  border-left: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Specialty popup: choose a country, then doctors or hospitals */
+.modal__panel.picker {
+  padding: 0;
+  overflow: hidden;
+  width: min(520px, 100%);
+}
+.picker__top {
+  background: var(--teal-50);
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  padding-right: 3.5rem;
+}
+.picker__top h2 {
+  font-size: var(--fs-xl);
+  margin: 0 0 1rem;
+}
+.picker__top p {
+  margin: 0 0 0.6rem;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--teal-700);
+}
+.picker__countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.picker__country {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.picker__country:hover {
+  border-color: var(--teal-600);
+}
+.picker__country.is-active {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: #fff;
+  font-weight: 600;
+}
+.picker__links {
+  display: grid;
+  gap: 0.6rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+}
+.picker__link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--paper);
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.picker__link:hover {
+  background: var(--teal-50);
+  border-color: var(--teal-600);
+}
+.picker__link > svg {
+  color: var(--teal-600);
+  width: 22px;
+  height: 22px;
+}
+.picker__link strong {
+  display: block;
+  font-size: var(--fs-md);
+}
+.picker__link small {
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
 
 /* ==========================================================================
    Journey route (a real sequence, so numbered)

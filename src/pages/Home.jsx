@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, ChevronRight, Stethoscope } from 'lucide-react';
 import ConsultCard from '../components/ConsultCard';
 import HeroScene from '../components/HeroScene';
+import SpecialtyPicker from '../components/SpecialtyPicker';
 import { DoctorCard, HospitalCard } from '../components/Cards';
 import { useQuote } from '../components/quoteStore';
 import { CtaBand, Faq, Flag, Icon, Stars, WhatsAppIcon } from '../components/ui';
@@ -84,6 +85,8 @@ function PriceComparison() {
 
 export default function Home() {
   const { openQuote } = useQuote();
+  const [picked, setPicked] = useState(null);
+  const closePicker = useCallback(() => setPicked(null), []);
   const featuredDoctors = ['cardiology', 'oncology', 'orthopedics', 'neurology', 'transplant', 'fertility', 'pediatrics', 'gastro']
     .map((s) => doctors.find((d) => d.specialty === s))
     .filter(Boolean);
@@ -135,11 +138,14 @@ export default function Home() {
             {specialties.slice(0, 12).map((s) => {
               const n = doctors.filter((d) => d.specialty === s.slug).length;
               return (
-                <Link key={s.slug} to={`/doctors?specialty=${s.slug}`} className="spec">
+                <button key={s.slug} type="button" className="spec" onClick={() => setPicked(s)} aria-haspopup="dialog">
+                  {s.image && (
+                    <img className="spec__img" src={s.image} alt="" loading="lazy" decoding="async" width="640" height="400" style={s.position ? { objectPosition: s.position } : undefined} />
+                  )}
                   <h3>{s.name}</h3>
                   <p>{s.blurb}</p>
                   {n > 0 && <span className="spec__count">{n} {n === 1 ? "doctor" : "doctors"} listed</span>}
-                </Link>
+                </button>
               );
             })}
           </div>
@@ -364,6 +370,8 @@ export default function Home() {
           <CtaBand />
         </div>
       </section>
+
+      {picked && <SpecialtyPicker specialty={picked} onClose={closePicker} />}
     </>
   );
 }
