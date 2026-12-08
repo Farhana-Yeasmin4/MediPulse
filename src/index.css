@@ -280,10 +280,6 @@ p {
   gap: 1.25rem;
   align-items: center;
 }
-.topbar__tagline {
-  color: var(--marigold);
-  font-weight: 500;
-}
 
 .header {
   position: sticky;

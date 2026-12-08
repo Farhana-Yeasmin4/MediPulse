@@ -78,7 +78,6 @@ function Header() {
               <Mail aria-hidden="true" /> {site.email}
             </a>
           </div>
-          <span className="topbar__tagline topbar__hide-sm">Treatment abroad, planned from Dhaka</span>
         </div>
       </div>
       <header className={`header${partner ? ' header--partner' : ''}${overlay ? ' header--overlay' : ''}`}>
