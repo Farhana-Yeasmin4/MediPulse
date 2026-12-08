@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Building2, ChevronRight, Stethoscope } from 'lucide-react';
 import ConsultCard from '../components/ConsultCard';
 import HeroScene from '../components/HeroScene';
+import HowVideo from '../components/HowVideo';
 import SpecialtyPicker from '../components/SpecialtyPicker';
 import Testimonials from '../components/Testimonials';
 import { DoctorCard, HospitalCard } from '../components/Cards';
@@ -228,6 +229,7 @@ export default function Home() {
               See a sample case tracker
             </Link>
           </div>
+          <HowVideo />
           <ol className="route">
             {journey.map((s) => (
               <li key={s.title}>

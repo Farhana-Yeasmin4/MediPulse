@@ -694,6 +694,7 @@ p {
   z-index: 1;
 }
 .hero h1 {
+  font-size: clamp(2.05rem, 1.45rem + 2.6vw, 3.5rem);
   color: #fff;
   margin-bottom: 0.35em;
 }
@@ -1457,6 +1458,69 @@ button.spec {
 /* ==========================================================================
    Journey route (a real sequence, so numbered)
    ========================================================================== */
+.how-video {
+  position: relative;
+  margin: 0 0 3.5rem;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #0d2a26;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+}
+.how-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.how-video__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: linear-gradient(to top, rgba(6, 30, 27, 0.7), rgba(6, 30, 27, 0) 45%);
+}
+.how-video__play small {
+  display: block;
+  font-weight: 500;
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+.how-video__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--marigold);
+  color: var(--teal-900);
+  transition: transform 0.2s ease;
+}
+.how-video__icon svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+.how-video__play:hover .how-video__icon,
+.how-video__play:focus-visible .how-video__icon {
+  transform: scale(1.08);
+}
+.how-video__play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
 .route {
   list-style: none;
   margin: 0;
