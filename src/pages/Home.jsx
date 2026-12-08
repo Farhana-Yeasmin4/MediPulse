@@ -4,10 +4,11 @@ import { Building2, ChevronRight, Stethoscope } from 'lucide-react';
 import ConsultCard from '../components/ConsultCard';
 import HeroScene from '../components/HeroScene';
 import SpecialtyPicker from '../components/SpecialtyPicker';
+import Testimonials from '../components/Testimonials';
 import { DoctorCard, HospitalCard } from '../components/Cards';
 import { useQuote } from '../components/quoteStore';
-import { CtaBand, Faq, Flag, Icon, Stars, WhatsAppIcon } from '../components/ui';
-import { faqs, journey, services, testimonials } from '../data/content';
+import { CtaBand, Faq, Flag, Icon, WhatsAppIcon } from '../components/ui';
+import { faqs, journey, services } from '../data/content';
 import { destinations } from '../data/destinations';
 import { doctors } from '../data/doctors';
 import { hospitals } from '../data/hospitals';
@@ -122,6 +123,13 @@ export default function Home() {
           <ConsultCard />
         </div>
       </section>
+
+      <section className="section section--white">
+        <div className="container stories">
+          <Testimonials />
+        </div>
+      </section>
+
 
       <section className="section">
         <div className="container">
@@ -320,32 +328,6 @@ export default function Home() {
                 </Link>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-
-      <section className="section section--white">
-        <div className="container">
-          <div className="section__head">
-            <div>
-              <h2>Patients and families we have helped</h2>
-              <p>What patients and their families say about planning treatment with MediPulse.</p>
-            </div>
-          </div>
-          <div className="quotes">
-            {testimonials.map((t) => (
-              <figure className="quote" key={t.name}>
-                <Stars />
-                <blockquote>“{t.quote}”</blockquote>
-                <figcaption>
-                  <strong>{t.name}</strong>
-                  <span className="muted">
-                    {t.from}. {t.treatment}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>

@@ -48,7 +48,7 @@ Open http://localhost:5173. For a production build, run `npm run build` (output 
 | `src/pages/CostCalculator.jsx` | Flight, visa, hotel and daily cost assumptions at the top of the file. Tune to real rates |
 | `src/pages/Telemedicine.jsx` | Consultation fee ($35) and time slots are placeholders |
 
-Images: the logo comes from the current MediPulse site. Hospital and city photos are from Wikimedia Commons (check each file's licence and add attribution, or replace with photos from partners). Flags are from flagcdn.com. The four home hero background photos (`public/images/hero/`: consultation, surgery, recovery, follow-up) are from Pexels (free for commercial use). Swap them for MediPulse's own photos or video when available; captions and crop positions are set in `src/components/HeroScene.jsx`.
+Images: the logo comes from the current MediPulse site. Hospital and city photos are from Wikimedia Commons (check each file's licence and add attribution, or replace with photos from partners). Flags are from flagcdn.com. The two home hero background videos (`public/videos/hero-1.mp4`, `hero-2.mp4`) are from Pexels (free for commercial use); the specialty photos in `public/images/specialties/` are from Pexels and Unsplash. Swap them for MediPulse's own footage when available; captions and crop positions are set in `src/components/HeroScene.jsx`.
 
 ## Structure
 

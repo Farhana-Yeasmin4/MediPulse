@@ -4,7 +4,7 @@ import { HospitalCard } from '../components/Cards';
 import { PageHero } from '../components/ui';
 import { destinations } from '../data/destinations';
 import { hospitals } from '../data/hospitals';
-import { specialties } from '../data/specialties';
+import { specialties, specialtyBanner, specialtyName } from '../data/specialties';
 
 export default function Hospitals() {
   const [params, setParams] = useSearchParams();
@@ -34,9 +34,14 @@ export default function Hospitals() {
   return (
     <>
       <PageHero
-        title="Partner hospitals"
+        title={
+          specialty
+            ? `Top ${specialtyName(specialty)} hospitals${country ? ` in ${destinations.find((d) => d.slug === country)?.name ?? ''}` : ''}`
+            : 'Partner hospitals'
+        }
         intro="Accredited hospitals with international patient departments. Filter by country or specialty, then ask us to get you a quote."
         crumbs={[{ label: 'Hospitals' }]}
+        image={specialty ? specialtyBanner(specialty) : null}
       />
       <section className="section">
         <div className="container listing">

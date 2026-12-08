@@ -152,7 +152,7 @@ export const hospitals = [
     name: 'Memorial Şişli Hospital',
     city: 'Istanbul',
     country: 'turkey',
-    image: null,
+    image: asset('/images/hospitals/memorial-sisli.webp'),
     established: 2000,
     beds: 200,
     accreditation: ['JCI'],
@@ -192,3 +192,20 @@ export const hospitals = [
 ];
 
 export const getHospital = (slug) => hospitals.find((h) => h.slug === slug);
+
+// Official logos, downloaded from each hospital's website or Wikimedia. Confirm logo-use permission with each partner.
+// Memorial Şişli and Mount Elizabeth have none yet; the header shows their name as text instead.
+const LOGOS = {
+  'prince-court-medical-centre': 'webp',
+  'indraprastha-apollo-delhi': 'svg',
+  'medanta-gurugram': 'svg',
+  'fortis-memorial-gurugram': 'svg',
+  'narayana-health-city': 'svg',
+  'kokilaben-mumbai': 'svg',
+  'bumrungrad-bangkok': 'svg',
+  'bangkok-hospital': 'svg',
+  'samitivej-sukhumvit': 'svg',
+  'acibadem-altunizade': 'svg',
+  'sunway-medical-centre': 'svg',
+};
+export const hospitalLogo = (slug) => (LOGOS[slug] ? asset(`/images/hospitals/logos/${slug}.${LOGOS[slug]}`) : null);

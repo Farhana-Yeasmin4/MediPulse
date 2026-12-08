@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
+import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, Search, X } from 'lucide-react';
 import { nav, site, whatsappLink } from '../data/site';
 import { useQuote } from './quoteStore';
+import SiteSearch from './SiteSearch';
 import { WhatsAppIcon } from './ui';
 import { asset } from '../asset';
+import { getHospital, hospitalLogo } from '../data/hospitals';
 
 function Brand() {
   return (
@@ -18,14 +20,41 @@ function Brand() {
   );
 }
 
+// On a hospital's own page, that hospital sits beside the MediPulse logo.
+function PartnerBrand({ h }) {
+  if (!h) return null;
+  const logo = hospitalLogo(h.slug);
+  return (
+    <Link to={`/hospitals/${h.slug}`} className="partner-brand" title={`${h.name}, MediPulse partner hospital`}>
+      {logo ? <img src={logo} alt={h.name} /> : <span className="partner-brand__name">{h.name}</span>}
+    </Link>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const closeSearch = useCallback(() => setSearching(false), []);
   const { openQuote } = useQuote();
   const { pathname } = useLocation();
+  const hospitalMatch = useMatch('/hospitals/:slug');
+  const partner = hospitalMatch ? getHospital(hospitalMatch.params.slug) : null;
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  // Ctrl+K / Cmd+K opens search from anywhere
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearching(true);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   return (
     <>
@@ -39,12 +68,15 @@ function Header() {
               <Mail aria-hidden="true" /> {site.email}
             </a>
           </div>
-          <span className="topbar__bn topbar__hide-sm">বিদেশে চিকিৎসা, ঢাকা থেকেই পরিকল্পনা</span>
+          <span className="topbar__tagline topbar__hide-sm">Treatment abroad, planned from Dhaka</span>
         </div>
       </div>
-      <header className="header">
+      <header className={`header${partner ? ' header--partner' : ''}`}>
         <div className="container header__inner">
-          <Brand />
+          <div className="header__brands">
+            <Brand />
+            <PartnerBrand h={partner} />
+          </div>
           <nav className="nav" aria-label="Main">
             {nav.map((item) =>
               item.children ? (
@@ -67,9 +99,17 @@ function Header() {
               ),
             )}
           </nav>
-          <button className="btn btn--primary header__cta" onClick={() => openQuote()}>
-            Free consultation
-          </button>
+          <div className="header__actions">
+            <button type="button" className="search-btn" onClick={() => setSearching(true)} aria-label="Search the site" title="Search (Ctrl+K)">
+              <Search aria-hidden="true" />
+            </button>
+            <Link to="/signup" className="header__signup">
+              Sign up
+            </Link>
+            <button className="btn btn--primary header__cta" onClick={() => openQuote()}>
+              Free consultation
+            </button>
+          </div>
           <button className="menu-btn" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={26} /> : <Menu size={26} />}
             <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
@@ -97,8 +137,12 @@ function Header() {
           <button className="btn btn--primary btn--block" style={{ marginTop: '1.25rem' }} onClick={() => openQuote()}>
             Free consultation
           </button>
+          <Link to="/signup" className="btn btn--ghost btn--block" style={{ marginTop: '0.6rem' }}>
+            Sign up
+          </Link>
         </nav>
       </header>
+      {searching && <SiteSearch onClose={closeSearch} />}
     </>
   );
 }

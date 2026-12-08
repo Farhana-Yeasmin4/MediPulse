@@ -19,7 +19,12 @@ export default function HospitalDetail() {
 
   return (
     <>
-      <PageHero title={h.name} intro={`${h.city}, ${dest.name}`} crumbs={[{ label: 'Hospitals', to: '/hospitals' }, { label: h.name }]} />
+      <PageHero
+        title={h.name}
+        intro={`${h.city}, ${dest.name}`}
+        crumbs={[{ label: 'Hospitals', to: '/hospitals' }, { label: h.name }]}
+        image={h.image ? { src: h.image, position: '50% 40%' } : null}
+      />
       <section className="section">
         <div className="container detail">
           <div className="detail__main">

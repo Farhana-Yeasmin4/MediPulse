@@ -23,6 +23,7 @@ import Partner from './pages/Partner';
 import FaqPage from './pages/FaqPage';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
+import SignUp from './pages/SignUp';
 import NotFound from './pages/NotFound';
 
 export default function App() {
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="faq" element={<FaqPage />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<BlogPost />} />
+          <Route path="signup" element={<SignUp />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { DoctorCard } from '../components/Cards';
 import { PageHero } from '../components/ui';
 import { doctors } from '../data/doctors';
-import { specialties } from '../data/specialties';
+import { specialties, specialtyBanner, specialtyName } from '../data/specialties';
 
 export default function Doctors() {
   const [params, setParams] = useSearchParams();
@@ -36,9 +36,10 @@ export default function Doctors() {
   return (
     <>
       <PageHero
-        title="Find a specialist"
+        title={specialty ? `Top ${specialtyName(specialty)} doctors${country ? ` in ${country}` : ''}` : 'Find a specialist'}
         intro="Senior doctors from our partner network. Open a profile to see their expertise, or book a video consultation before you travel."
         crumbs={[{ label: 'Doctors' }]}
+        image={specialty ? specialtyBanner(specialty) : null}
       />
       <section className="section">
         <div className="container listing">

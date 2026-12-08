@@ -78,9 +78,59 @@ export const faqs = [
 
 export const testimonials = [
   // SAMPLE — replace with real patient stories (with written consent) before launch.
-  { name: 'Rahima Akter', from: 'Chattogram', treatment: 'Knee replacement, Delhi', quote: 'They sent three hospital options with prices on WhatsApp within two days. My son only had to book the leave. Everything else, from the visa to the hotel, was ready.' },
-  { name: 'Mahfuzur Rahman', from: 'Dhaka', treatment: 'Bypass surgery, Bangalore', quote: 'Our coordinator spoke Bangla, met us at the airport and was at the hospital every morning. My wife at home got updates every evening.' },
-  { name: 'Nusrat Jahan', from: 'Sylhet', treatment: 'IVF, Bangkok', quote: 'I was nervous about Thailand’s visa papers. The checklist and their document check meant my file was accepted first time.' },
+  // The hospital/doctor pairings and ratings below are placeholders, not real reviews.
+  // hospital: slug in hospitals.js, doctor: slug in doctors.js, ratings out of 5.
+  // video (optional): a YouTube video ID; when set, the photo shows a play button that opens the video.
+  {
+    name: 'Rahima Akter',
+    from: 'Chattogram, Bangladesh',
+    treatment: 'Knee replacement',
+    hospital: 'indraprastha-apollo-delhi',
+    hospitalRating: 4,
+    doctor: 'dr-atul-mishra',
+    doctorRating: 5,
+    quote: 'They sent three hospital options with prices on WhatsApp within two days. Everything else, from the visa to the hotel, was ready.',
+  },
+  {
+    name: 'Mahfuzur Rahman',
+    from: 'Dhaka, Bangladesh',
+    treatment: 'Bypass surgery',
+    hospital: 'narayana-health-city',
+    hospitalRating: 5,
+    doctor: 'dr-ravi-shankar-shetty-k',
+    doctorRating: 5,
+    quote: 'Our coordinator spoke Bangla, met us at the airport and was at the hospital every morning. My wife at home got updates every evening.',
+  },
+  {
+    name: 'Farjana Islam',
+    from: 'Sylhet, Bangladesh',
+    treatment: 'IVF',
+    hospital: 'bumrungrad-bangkok',
+    hospitalRating: 4,
+    doctor: 'dr-ajcharaporn-ittiarwachchakul',
+    doctorRating: 5,
+    quote: 'I was nervous about Thailand’s visa papers. Their document check meant my file was accepted first time.',
+  },
+  {
+    name: 'Abdul Karim',
+    from: 'Rajshahi, Bangladesh',
+    treatment: 'Liver transplant',
+    hospital: 'medanta-gurugram',
+    hospitalRating: 5,
+    doctor: 'dr-vivek-vij',
+    doctorRating: 5,
+    quote: 'The donor paperwork scared us most. MediPulse prepared every file with us and the ministry approval came in under three weeks.',
+  },
+  {
+    name: 'Shirin Sultana',
+    from: 'Khulna, Bangladesh',
+    treatment: 'Spine surgery',
+    hospital: 'kokilaben-mumbai',
+    hospitalRating: 4,
+    doctor: 'dr-abhay-nene',
+    doctorRating: 4,
+    quote: 'They shared my MRI with two surgeons before we travelled, so I knew the plan and the cost before I left Khulna.',
+  },
 ];
 
 export const posts = [

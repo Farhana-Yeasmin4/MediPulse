@@ -1,23 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { asset } from '../asset';
 
 /*
-  Hero background: real photos that crossfade with a slow zoom, telling the
-  patient's journey. Photos are from Pexels (free for commercial use, no
-  attribution required). Replace them with MediPulse's own photos when available.
+  Hero background: two muted videos that play one after the other and crossfade,
+  then start again. Videos are from Pexels (free for commercial use).
+  The progress bars follow each video's real length.
 */
 const SLIDES = [
-  { src: asset('/images/hero/consultation.jpg'), caption: 'Specialists review your reports and scans', position: '50% 30%' },
-  { src: asset('/images/hero/surgery.jpg'), caption: 'Treatment at accredited hospitals', position: '50% 45%' },
-  { src: asset('/images/hero/recovery.jpg'), caption: 'Care and support through recovery', position: '35% 50%' },
-  { src: asset('/images/hero/follow-up.jpg'), caption: 'Follow-up checks once you are home', position: '60% 30%' },
+  { src: asset('/videos/hero-1.mp4'), caption: 'Specialists who take time to explain your care', position: '50% 40%', speed: 1.05 },
+  { src: asset('/videos/hero-2.mp4'), caption: 'Support at every step, from ambulance to hospital bed', position: '50% 50%', speed: 1.4 },
 ];
-const DURATION = 6500;
+const FALLBACK_MS = 8000;
+// Each slide's speed: a little faster than recorded so the scenes don't drag.
 
 export default function HeroScene() {
   const [[index, prev], setSlide] = useState([0, -1]);
-  const go = (i) => setSlide(([cur]) => (i === cur ? [cur, -1] : [i, cur]));
+  const [durations, setDurations] = useState({});
   const [reduced, setReduced] = useState(false);
+  const videos = useRef([]);
+
+  const go = (i) => setSlide(([cur]) => (i === cur ? [cur, -1] : [i, cur]));
+  const next = () => go((index + 1) % SLIDES.length);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,26 +30,47 @@ export default function HeroScene() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const stopped = reduced;
-
+  // Play the active video from the start; pause the others.
   useEffect(() => {
-    if (stopped) return undefined;
-    const id = setTimeout(() => go((index + 1) % SLIDES.length), DURATION);
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === index && !reduced) {
+        v.currentTime = 0;
+        v.playbackRate = SLIDES[i].speed;
+        v.play().catch(() => {});
+      } else if (i !== prev) {
+        v.pause();
+      }
+    });
+    // Let the outgoing video keep playing through the crossfade, then stop it.
+    const v = videos.current[prev];
+    if (!v) return undefined;
+    const id = setTimeout(() => v.pause(), 1600);
     return () => clearTimeout(id);
-  }, [index, stopped]);
+  }, [index, prev, reduced]);
+
+  const ms = durations[index] ?? FALLBACK_MS;
 
   return (
-    <div className="scene" style={{ '--slide-ms': `${DURATION}ms` }}>
+    <div className="scene" style={{ '--slide-ms': `${ms}ms` }}>
       <div className="scene__slides" aria-hidden="true">
         {SLIDES.map((s, i) => (
-          <img
+          <video
             key={s.src}
-            src={s.src}
-            alt=""
-            className={`scene__img${i === index ? ' is-active' : i === prev ? ' is-prev' : ''}`}
+            ref={(el) => (videos.current[i] = el)}
+            className={`scene__video${i === index ? ' is-active' : i === prev ? ' is-prev' : ''}`}
             style={{ objectPosition: s.position }}
-            decoding="async"
-            fetchPriority={i === 0 ? 'high' : 'low'}
+            src={s.src}
+            muted
+            playsInline
+            preload="auto"
+            tabIndex={-1}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = s.speed;
+              const d = e.currentTarget.duration;
+              if (Number.isFinite(d)) setDurations((cur) => ({ ...cur, [i]: (d * 1000) / s.speed }));
+            }}
+            onEnded={() => i === index && next()}
           />
         ))}
       </div>
@@ -58,11 +82,11 @@ export default function HeroScene() {
             <button
               key={s.src}
               type="button"
-              className={`scene__step${i === index ? ' is-active' : ''}${i < index ? ' is-done' : ''}`}
+              className={`scene__step${i === index ? ' is-active' : ''}${i < index ? ' is-done' : ''}${reduced ? ' is-still' : ''}`}
               onClick={() => go(i)}
-              aria-label={`Show photo ${i + 1}: ${s.caption}`}
+              aria-label={`Show video ${i + 1}: ${s.caption}`}
             >
-              <span key={i === index ? `run-${index}` : 'idle'} />
+              <span key={i === index ? `run-${index}-${ms}` : 'idle'} />
             </button>
           ))}
         </div>

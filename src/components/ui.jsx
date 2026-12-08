@@ -36,9 +36,11 @@ export function WhatsAppIcon(props) {
   );
 }
 
-export function PageHero({ title, intro, crumbs = [] }) {
+// image (optional): { src, position } shown behind the banner text, darkened for legibility.
+export function PageHero({ title, intro, crumbs = [], image = null }) {
   return (
-    <header className="page-hero">
+    <header className={`page-hero${image ? ' page-hero--image' : ''}`}>
+      {image && <img className="page-hero__img" src={image.src} alt="" style={image.position ? { objectPosition: image.position } : undefined} />}
       <div className="container">
         <nav className="crumbs" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
