@@ -9,7 +9,7 @@ export function HospitalCard({ h }) {
   return (
     <Link to={`/hospitals/${h.slug}`} className="hcard">
       <div className="hcard__img">
-        {h.image ? <img src={h.image} alt="" loading="lazy" /> : <div className="hcard__placeholder">{initials(h.name)}</div>}
+        {h.image ? <img src={h.image} alt="" loading="lazy" style={h.imagePosition ? { objectPosition: h.imagePosition } : undefined} /> : <div className="hcard__placeholder">{initials(h.name)}</div>}
         <div className="hcard__badges">
           {h.accreditation.map((a) => (
             <span className="badge" key={a}>

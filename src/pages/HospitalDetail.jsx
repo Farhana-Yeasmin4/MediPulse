@@ -23,13 +23,13 @@ export default function HospitalDetail() {
         title={h.name}
         intro={`${h.city}, ${dest.name}`}
         crumbs={[{ label: 'Hospitals', to: '/hospitals' }, { label: h.name }]}
-        image={h.image ? { src: h.image, position: '50% 40%' } : null}
+        image={h.image ? { src: h.image, position: h.imagePosition ?? '50% 40%' } : null}
       />
       <section className="section">
         <div className="container detail">
           <div className="detail__main">
             <div className="cover">
-              {h.image ? <img src={h.image} alt={h.name} /> : <div className="hcard__placeholder" style={{ fontSize: '4rem' }}>{initials(h.name)}</div>}
+              {h.image ? <img src={h.image} alt={h.name} style={h.imagePosition ? { objectPosition: h.imagePosition } : undefined} /> : <div className="hcard__placeholder" style={{ fontSize: '4rem' }}>{initials(h.name)}</div>}
             </div>
             <section>
               <div className="facts">

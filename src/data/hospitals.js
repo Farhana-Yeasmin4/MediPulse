@@ -40,7 +40,8 @@ export const hospitals = [
     name: 'Medanta – The Medicity',
     city: 'Gurugram (Delhi NCR)',
     country: 'india',
-    image: null,
+    image: asset('/images/hospitals/medanta.jpg'),
+    imagePosition: '50% 100%', // keep the Medanta sign in view
     established: 2009,
     beds: 1250,
     accreditation: ['JCI', 'NABH'],
@@ -82,7 +83,8 @@ export const hospitals = [
     name: 'Kokilaben Dhirubhai Ambani Hospital',
     city: 'Mumbai',
     country: 'india',
-    image: null,
+    image: asset('/images/hospitals/kokilaben.webp'),
+    imagePosition: '50% 30%', // keep the hospital name on the building in view
     established: 2009,
     beds: 750,
     accreditation: ['JCI', 'NABH'],
