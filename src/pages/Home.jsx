@@ -100,17 +100,11 @@ export default function Home() {
         <div className="container hero__grid">
           <div>
             <h1>Expert treatment abroad, with care at every step.</h1>
-            <p className="hero__tagline">The right hospital and specialist, with our team beside you from first report to follow-up.</p>
-            <p className="hero__text">
-              Send us the patient’s medical reports. We find the right specialist at accredited hospitals in India, Thailand, Turkey, Malaysia and Singapore, and a coordinator supports you through treatment, recovery and follow-up.
-            </p>
+            <p className="hero__tagline">The right hospital and specialist, with our team beside you all the way.</p>
             <div className="hero__actions">
               <a className="btn btn--wa" href={whatsappLink('Hello MediPulse, I would like to send my medical reports.')} target="_blank" rel="noreferrer">
                 <WhatsAppIcon /> Send reports on WhatsApp
               </a>
-              <Link className="btn btn--light" to="/how-it-works">
-                How it works
-              </Link>
             </div>
             <div className="hero__trust">
               {site.stats.map((s) => (

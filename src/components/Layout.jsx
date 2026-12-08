@@ -44,6 +44,16 @@ function Header() {
     setOpen(false);
   }, [pathname]);
 
+  // Home page: header is see-through over the hero until the visitor scrolls
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const overlay = pathname === '/' && atTop && !open;
+
   // Ctrl+K / Cmd+K opens search from anywhere
   useEffect(() => {
     const onKey = (e) => {
@@ -71,7 +81,7 @@ function Header() {
           <span className="topbar__tagline topbar__hide-sm">Treatment abroad, planned from Dhaka</span>
         </div>
       </div>
-      <header className={`header${partner ? ' header--partner' : ''}`}>
+      <header className={`header${partner ? ' header--partner' : ''}${overlay ? ' header--overlay' : ''}`}>
         <div className="container header__inner">
           <div className="header__brands">
             <Brand />
