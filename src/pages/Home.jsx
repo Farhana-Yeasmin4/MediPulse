@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, ChevronRight, Stethoscope } from 'lucide-react';
+import { Building2, ChevronRight, FileText, Stethoscope } from 'lucide-react';
 import ConsultCard from '../components/ConsultCard';
 import HeroScene from '../components/HeroScene';
 import HowVideo from '../components/HowVideo';
@@ -14,9 +14,28 @@ import { destinations } from '../data/destinations';
 import { doctors } from '../data/doctors';
 import { hospitals } from '../data/hospitals';
 import { site, whatsappLink } from '../data/site';
-import { specialties } from '../data/specialties';
-import { countries, treatments, usd } from '../data/treatments';
+import { specialties, specialtyBanner } from '../data/specialties';
+import { countries, lowestPrice, treatments, usd } from '../data/treatments';
 import { visaChecklists } from '../data/visa';
+
+// Card badge: the cheapest indicative starting price for the specialty, else how many partner hospitals treat it
+// Per-cycle or per-session prices (e.g. one chemotherapy cycle) are left out so the figure reflects a full treatment.
+function specBadge(slug) {
+  const prices = treatments
+    .filter((t) => t.specialty === slug && !/per (cycle|session)/i.test(t.name))
+    .map(lowestPrice)
+    .filter(Number.isFinite);
+  if (prices.length) return { kind: 'price', text: `From ${usd(Math.min(...prices))}` };
+  const n = hospitals.filter((h) => h.specialties.includes(slug)).length;
+  return n ? { kind: 'hospitals', text: `${n} partner hospitals` } : null;
+}
+
+// The most requested departments get large tiles at the top of the grid
+const FEATURED = ['cardiology', 'oncology', 'transplant', 'orthopedics'];
+const homeSpecialties = (() => {
+  const first12 = specialties.slice(0, 12);
+  return [...FEATURED.map((slug) => first12.find((s) => s.slug === slug)).filter(Boolean), ...first12.filter((s) => !FEATURED.includes(s.slug))];
+})();
 
 function PriceComparison() {
   const groups = [
@@ -133,25 +152,61 @@ export default function Home() {
               <h2>What treatment do you need?</h2>
               <p>From a second opinion to a transplant, we connect the patient with the department that treats their condition most often.</p>
             </div>
-            <Link className="btn btn--ghost" to="/doctors">
-              Browse all doctors
-            </Link>
+            <div className="section__actions">
+              <Link className="btn btn--ghost" to="/treatments">
+                See all treatments
+              </Link>
+              <Link className="btn btn--ghost" to="/doctors">
+                Browse all doctors
+              </Link>
+            </div>
           </div>
           <div className="spec-grid">
-            {specialties.slice(0, 12).map((s) => {
-              const n = doctors.filter((d) => d.specialty === s.slug).length;
+            {homeSpecialties.map((s) => {
+              const badge = specBadge(s.slug);
+              const featured = FEATURED.includes(s.slug);
+              // large tiles use the 1600px photo so they stay sharp
+              const img = featured ? specialtyBanner(s.slug) ?? { src: s.image, position: s.position } : { src: s.image, position: s.position };
               return (
-                <button key={s.slug} type="button" className="spec" onClick={() => setPicked(s)} aria-haspopup="dialog">
-                  {s.image && (
-                    <img className="spec__img" src={s.image} alt="" loading="lazy" decoding="async" width="640" height="400" style={s.position ? { objectPosition: s.position } : undefined} />
+                <button key={s.slug} type="button" className={`spec${featured ? ' spec--feature' : ''}`} onClick={() => setPicked(s)} aria-haspopup="dialog">
+                  {img.src && (
+                    <img className="spec__img" src={img.src} alt="" loading="lazy" decoding="async" width={featured ? 1600 : 640} height={featured ? 900 : 400} style={img.position ? { objectPosition: img.position } : undefined} />
                   )}
-                  <h3>{s.name}</h3>
-                  <p>{s.blurb}</p>
-                  {n > 0 && <span className="spec__count">{n} {n === 1 ? "doctor" : "doctors"} listed</span>}
+                  {badge && (
+                    <span className={`spec__count spec__count--${badge.kind}`}>
+                      {badge.kind === 'hospitals' && <Building2 aria-hidden="true" />}
+                      {badge.text}
+                    </span>
+                  )}
+                  <span className="spec__body">
+                    <h3>{s.name}</h3>
+                    <p>{s.blurb}</p>
+                  </span>
+                  <span className="spec__go" aria-hidden="true">
+                    <ChevronRight />
+                  </span>
                 </button>
               );
             })}
+            <div className="spec-help">
+              <span className="spec-help__icon" aria-hidden="true">
+                <FileText />
+              </span>
+              <div className="spec-help__text">
+                <h3>Not sure which department?</h3>
+                <p>Send the patient’s reports. A coordinator reads them and tells you which specialist to see, free of charge.</p>
+              </div>
+              <div className="spec-help__actions">
+                <a className="btn btn--wa" href={whatsappLink('Hello MediPulse, I am not sure which department I need. I would like to send my reports.')} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon /> Send reports on WhatsApp
+                </a>
+                <button type="button" className="btn btn--light" onClick={() => openQuote()}>
+                  Book a free consultation
+                </button>
+              </div>
+            </div>
           </div>
+          <p className="spec-note">Starting prices are indicative and in US dollars. Hospitals confirm the final cost after reviewing the reports.</p>
         </div>
       </section>
 
