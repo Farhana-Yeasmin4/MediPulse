@@ -3907,3 +3907,260 @@ img.sr-thumb {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Treatments page: specialty filter, cards or table, price bars per country
+   ========================================================================== */
+.tx-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+}
+.tx-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip__count {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-left: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  background: var(--teal-50);
+  color: var(--teal-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+.chip[aria-pressed='true'] .chip__count {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.view-switch {
+  flex: none;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+}
+.view-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 var(--fs-sm) / 1 var(--font-body);
+  cursor: pointer;
+}
+.view-switch button svg {
+  width: 16px;
+  height: 16px;
+}
+.view-switch button[aria-pressed='true'] {
+  background: var(--teal-50);
+  color: var(--teal-800);
+  font-weight: 600;
+}
+
+.tx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+.tcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-radius: var(--r-lg);
+  padding: 1.4rem 1.4rem 1.1rem;
+  box-shadow: 0 1px 2px rgba(15, 59, 55, 0.06), 0 14px 32px -18px rgba(15, 59, 55, 0.3);
+  transition: box-shadow 0.2s ease;
+}
+.tcard:hover {
+  box-shadow: 0 0 0 1.5px var(--teal-600), 0 14px 32px -18px rgba(15, 59, 55, 0.3);
+}
+.tcard:has(a:focus-visible) {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+}
+.tcard h3 {
+  font-size: var(--fs-lg);
+  margin: 0;
+}
+.tcard h3 a {
+  text-decoration: none;
+  color: inherit;
+}
+.tcard h3 a:focus-visible {
+  outline: none;
+}
+/* the whole card follows the treatment link */
+.tcard h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.tcard__spec {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.tcard__from {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  margin: 1.1rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.tcard__from strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--teal-800);
+}
+.tcard__where {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.tcard__bars {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.tcard__bars li {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr 4.6rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--fs-xs);
+}
+.tcard__country {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tcard__track {
+  height: 8px;
+}
+.tcard__bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: #86a9a2;
+}
+.tcard__price {
+  text-align: right;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.tcard__bars li.is-best .tcard__bar {
+  background: var(--teal-600);
+}
+.tcard__bars li.is-best .tcard__price,
+.tcard__bars li.is-best .tcard__country {
+  color: var(--teal-800);
+  font-weight: 600;
+}
+.tcard__bars li.is-na .tcard__price {
+  font-style: italic;
+}
+.tcard__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}
+.tcard__foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.tcard__foot svg {
+  width: 16px;
+  height: 16px;
+  color: var(--teal-600);
+}
+.tcard__foot .tcard__go {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--teal-50);
+  transition: background-color 0.2s ease;
+}
+.tcard__go svg {
+  color: var(--teal-700);
+}
+.tcard:hover .tcard__go {
+  background: var(--teal-600);
+}
+.tcard:hover .tcard__go svg {
+  color: #fff;
+}
+@media (max-width: 900px) {
+  .tx-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .view-switch {
+    align-self: flex-start;
+  }
+}
+/* phones: the specialty chips scroll sideways instead of stacking four rows deep */
+@media (max-width: 600px) {
+  .tx-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    padding-bottom: 2px;
+  }
+  .tx-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .tx-filters .chip {
+    flex: none;
+  }
+  .tx-grid {
+    grid-template-columns: 1fr;
+  }
+  .tcard {
+    padding: 1.2rem 1.1rem 1rem;
+  }
+  .tcard__bars li {
+    grid-template-columns: 6rem 1fr 4.4rem;
+  }
+  /* the whole card is the link; the arrow would push the facts onto two lines */
+  .tcard__foot .tcard__go {
+    display: none;
+  }
+}
