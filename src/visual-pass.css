@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Visual pass: section headings, patient stories, hospital cards and the
+   closing banner. Loaded after index.css; the hero is left as it was.
+   ========================================================================== */
+
+/* Bigger, tighter headings so each section has a clear start */
+:root {
+  --fs-2xl: clamp(2rem, 1.3rem + 2.4vw, 3.125rem);
+}
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+.section__head {
+  margin-bottom: 3rem;
+}
+.section__head p {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 56ch;
+}
+
+/* The hero stays as it was: undo the tighter heading spacing there */
+.hero h1,
+.consult__title {
+  letter-spacing: 0;
+}
+
+/* Patient stories: the quote leads, the person signs it */
+.stories__head h2 span {
+  color: var(--ink-soft);
+  font-size: var(--fs-md);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-top: 0.6rem;
+}
+.story {
+  padding: 1.75rem;
+}
+.story__quote {
+  order: -1;
+  margin: 0 0 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--teal-900);
+}
+.story__photo {
+  width: 56px;
+  height: 56px;
+}
+.story__photo > span {
+  font-size: 1.05rem;
+}
+.story__play {
+  width: 28px;
+  height: 28px;
+  border-width: 2px;
+}
+.story__play svg {
+  width: 12px;
+  height: 12px;
+}
+.story__head h3 {
+  font-size: var(--fs-md);
+}
+.story__from,
+.story__treatment {
+  font-size: var(--fs-xs);
+}
+
+/* Hospital cards: soft depth instead of outlines */
+.hcard {
+  border-color: transparent;
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 2px rgba(15, 59, 55, 0.06), 0 14px 32px -18px rgba(15, 59, 55, 0.3);
+}
+.hcard:hover {
+  border-color: var(--teal-600);
+}
+.hcard__body {
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+/* Closing call to action: photo and deep teal instead of a flat yellow box */
+.cta-band {
+  background:
+    linear-gradient(90deg, rgba(11, 44, 41, 0.97) 0%, rgba(11, 44, 41, 0.9) 45%, rgba(11, 44, 41, 0.68) 100%),
+    url('/images/doctors-hero.webp') center 40% / cover,
+    var(--teal-800);
+  background-blend-mode: normal, luminosity;
+  padding: clamp(2.25rem, 5vw, 4.5rem);
+}
+.cta-band h2 {
+  color: #fff;
+  font-size: var(--fs-2xl);
+  margin-bottom: 0.6rem;
+}
+.cta-band p {
+  color: var(--on-dark);
+  font-size: 1.0625rem;
+}
+.cta-band .btn--teal {
+  background: var(--marigold);
+  color: var(--teal-900);
+}
+.cta-band .btn--teal:hover {
+  background: #f0b04f;
+}
