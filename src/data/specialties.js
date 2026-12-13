@@ -15,6 +15,7 @@ export const specialties = [
   { slug: 'gynecology', name: 'Women’s health', blurb: 'Robotic gynae surgery, high-risk pregnancy', image: asset('/images/specialties/gynecology.jpg') },
   { slug: 'urology', name: 'Urology', blurb: 'Prostate, kidney stones, robotic urology' },
   { slug: 'cosmetic', name: 'Plastic surgery', blurb: 'Reconstructive and cosmetic surgery' },
+  { slug: 'dental', name: 'Dental care', blurb: 'Implants, crowns, veneers and dentures' },
 ];
 
 export const specialtyName = (slug) => specialties.find((s) => s.slug === slug)?.name ?? slug;

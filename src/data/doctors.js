@@ -1,5 +1,5 @@
 // Source: MediPulse doctor database (api.medipulseworldwide.com). Hospital affiliations not yet assigned.
-export const doctors = [
+const records = [
  {
   "slug": "assist-prof-dr-boonlawat-homvises",
   "name": "Assist. Prof. Dr. Boonlawat Homvises",
@@ -945,3 +945,64 @@ export const doctors = [
   "bio": "Dr. Tharinee Lumluk is a renowned obstetrics and gynecology specialist in Bangkok.She is an expert in Laparoscopic surgery, Endometriosis and Polycystic ovary Syndrome.Dr. Lumluk has worked with the department of Obstetrics and Gynaecology at Piyavate Hospital in Thailand.She completed her MD (Obstetrics and Gynaecology) from Rangsit University, Pathumthani, Thailand in 1978.Dr. Lumluk holds a Diploma of the Thai Board of Obstetrics and Gynaecology from Navamindradhiraj University, Thailand in 2005, and Fellowship "
  }
 ];
+
+/*
+  Display clean-up for the imported records. Wording is kept as supplied; only
+  punctuation and capitalisation are made consistent, and repeated records are dropped.
+*/
+const SMALL_WORDS = / (And|Of|In|For|With|The|To)(?= )/g;
+const ACRONYMS = /\b(Hod|Hpb|Mi|Mambs|Bmt)\b/g;
+
+function tidyName(name) {
+  return name.replace(/^Dr\s+\(col\)\s*/i, 'Dr. (Col.) ').replace(/^Dr\s+/, 'Dr. ');
+}
+
+function tidyPosition(position, name) {
+  // "Director - Spine Surgery | MBBS - ..." carries education after the bar; the role is the first part
+  const p = (position ?? '')
+    .split(' | ')[0]
+    .replace(/\s*,\s*/g, ', ')
+    .replace(/\s*[–-]\s+|\s+[–-]\s*/g, ' – ')
+    .replace(/\s{2,}/g, ' ')
+    .replace(SMALL_WORDS, (m, w) => ` ${w.toLowerCase()}`)
+    .replace(ACRONYMS, (m) => m.toUpperCase())
+    .replace(/[\s–,]+$/, '')
+    .trim();
+  // a few records repeat the doctor's name here instead of a role
+  return p && p.replace(/^Dr\.?\s*/, '') !== name.replace(/^Dr\.?\s*/, '') ? p : '';
+}
+
+// "years of experience.He specializes" -> "years of experience. He specializes"
+const tidyBio = (bio) => bio && bio.replace(/([a-z)])\.([A-Z])/g, '$1. $2');
+
+// Department corrections, checked against each doctor's role, expertise and bio.
+// The imported specialty put these doctors under the wrong filter.
+const SPECIALTY_FIXES = {
+  'dr-anita-sethi': 'ophthalmology', // Director – Ophthalmology
+  'dr-rajiv-kumar-sethia': 'urology', // Head – Urology, Kidney Transplant & Robotic Surgery
+  'dr-arulprakash-s': 'gastro', // Gastroenterology & Hepatology
+  'dr-jagdish-chander': 'gastro', // General and GI surgery (gastrectomies, colectomies)
+  'dr-abhijit-pawar': 'orthopedics', // Orthopedic Surgeon
+  'dr-anjan-shah': 'cosmetic', // Oral & maxillofacial; facial cosmetic procedures
+  'dr-anurag-krishna': 'pediatrics', // Chairman – Paediatrics & Paediatric Surgery
+  'dr-randeep-wadhawan': 'gastro', // GI, minimal access and bariatric surgery
+  'dr-mounica-reddy': 'pediatrics', // Paediatrician (paediatric endocrinology)
+  'dr-dharam-m-hinduja': 'dental', // Cosmetic dentistry and endodontics
+  'dr-pc-jacob': 'dental', // Prosthodontist, dental implants
+};
+
+// The same doctor can appear twice (slug and slug-1); keep the plain slug.
+const seen = new Map();
+for (const d of records) {
+  const key = `${d.name}|${d.position}|${d.experience}`;
+  const kept = seen.get(key);
+  if (!kept || (/-\d+$/.test(kept.slug) && !/-\d+$/.test(d.slug))) seen.set(key, d);
+}
+
+export const doctors = [...seen.values()].map((d) => ({
+  ...d,
+  specialty: SPECIALTY_FIXES[d.slug] ?? d.specialty,
+  name: tidyName(d.name),
+  position: tidyPosition(d.position, d.name),
+  bio: tidyBio(d.bio),
+}));

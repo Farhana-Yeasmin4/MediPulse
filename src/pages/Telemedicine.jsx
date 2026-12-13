@@ -139,7 +139,7 @@ export default function Telemedicine() {
                   <div>
                     <strong>{doctor.name}</strong>
                     <p className="dcard__pos">
-                      {doctor.position}. {doctor.experience} years’ experience, {doctor.country}.
+                      {doctor.position && `${doctor.position}. `}{doctor.experience} years’ experience, {doctor.country}.
                     </p>
                   </div>
                 </div>

@@ -1384,10 +1384,67 @@ textarea::placeholder {
 /* ==========================================================================
    Specialties
    ========================================================================== */
-.spec-grid {
+/* One row of treatment tiles; the arrows page through the rest (CardSlider.jsx) */
+.slider {
+  --per-view: 4;
+  --gap: 1.1rem;
+  position: relative;
+}
+.slider__track {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.1rem;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  column-gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* room for the hover lift, shadow and focus ring, which overflow would otherwise clip */
+  padding: 8px 6px 22px;
+  margin: -8px -6px -22px;
+  scroll-padding-inline: 6px;
+}
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
+.slider__track > * {
+  scroll-snap-align: start;
+}
+.slider__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--teal-800);
+  box-shadow: 0 2px 4px rgba(10, 40, 36, 0.12), 0 10px 24px -8px rgba(10, 40, 36, 0.4);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease, background-color 0.15s ease, color 0.15s ease;
+}
+/* half outside the row, but inside the page gutter (1.25rem) so nothing scrolls sideways */
+.slider__arrow--prev {
+  left: -18px;
+}
+.slider__arrow--next {
+  right: -18px;
+}
+.slider__arrow:hover {
+  background: var(--teal-600);
+  color: #fff;
+}
+.slider__arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.slider__arrow svg {
+  width: 22px;
+  height: 22px;
 }
 /* Photo tiles: the picture fills the card, the name sits on a soft dark fade */
 .spec {
@@ -1395,7 +1452,7 @@ textarea::placeholder {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 3;
   width: 100%;
   padding: 0;
   border: 0;
@@ -1476,43 +1533,14 @@ textarea::placeholder {
   width: 13px;
   height: 13px;
 }
-.spec--feature {
-  grid-column: span 2;
-  aspect-ratio: auto;
-  min-height: 300px;
-}
-.spec--feature .spec__body {
-  padding: 1.4rem 4.2rem 1.4rem 1.5rem;
-}
-.spec--feature h3 {
-  font-size: 1.6rem;
-  font-weight: 500;
-  margin-bottom: 0.3rem;
-}
-.spec--feature p {
-  font-size: 0.92rem;
-  max-width: 40ch;
-}
-.spec--feature .spec__count {
-  top: 1rem;
-  left: 1rem;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.8rem;
-}
-.spec--feature .spec__go {
-  width: 44px;
-  height: 44px;
-  right: 1.25rem;
-  bottom: 1.4rem;
-}
 .spec__count--price {
-  background: var(--marigold);
-  color: var(--teal-900);
+  background: var(--teal-600);
+  color: #fff;
 }
 
 /* Last row of the grid: help for families who only have a diagnosis */
 .spec-help {
-  grid-column: 1 / -1;
+  margin-top: 1.25rem;
   display: flex;
   align-items: center;
   gap: 1.25rem 1.5rem;
@@ -1590,9 +1618,9 @@ textarea::placeholder {
 }
 .spec:hover .spec__go,
 .spec:focus-visible .spec__go {
-  background: var(--marigold);
-  border-color: var(--marigold);
-  color: var(--teal-900);
+  background: var(--teal-600);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
 }
 .spec:focus-visible {
   outline: 3px solid var(--marigold);
@@ -1613,35 +1641,8 @@ textarea::placeholder {
   }
 }
 @media (max-width: 1100px) {
-  .spec-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .spec--feature {
-    grid-column: auto;
-    aspect-ratio: 5 / 4;
-    min-height: 0;
-  }
-  .spec--feature .spec__body {
-    padding: 1rem 3.4rem 1rem 1.1rem;
-  }
-  .spec--feature h3 {
-    font-size: 1.12rem;
-    font-weight: 600;
-  }
-  .spec--feature p {
-    font-size: 0.8rem;
-  }
-  .spec--feature .spec__count {
-    top: 0.75rem;
-    left: 0.75rem;
-    padding: 0.3rem 0.6rem;
-    font-size: 0.72rem;
-  }
-  .spec--feature .spec__go {
-    width: 36px;
-    height: 36px;
-    right: 0.9rem;
-    bottom: 1rem;
+  .spec-slider {
+    --per-view: 3;
   }
 }
 /* narrower tiles: name only, so the treatment list is never cut off mid-word */
@@ -1652,8 +1653,7 @@ textarea::placeholder {
   .spec h3 {
     margin: 0;
   }
-  .spec__body,
-  .spec--feature .spec__body {
+  .spec__body {
     padding-right: 3.2rem;
   }
   .spec-help {
@@ -1665,9 +1665,19 @@ textarea::placeholder {
   }
 }
 @media (max-width: 600px) {
-  .spec-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+  .spec-slider {
+    --per-view: 2;
+    --gap: 0.75rem;
+  }
+  .slider__arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .slider__arrow--prev {
+    left: -8px;
+  }
+  .slider__arrow--next {
+    right: -8px;
   }
   .spec {
     aspect-ratio: 1 / 1;
@@ -1681,13 +1691,6 @@ textarea::placeholder {
   }
   .spec p {
     display: none;
-  }
-  .spec--feature {
-    grid-column: 1 / -1;
-    aspect-ratio: 16 / 9;
-  }
-  .spec--feature h3 {
-    font-size: 1.15rem;
   }
   .spec-help {
     padding: 1.2rem;
@@ -2092,6 +2095,7 @@ textarea::placeholder {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-top: auto;
 }
 .tag {
   font-size: var(--fs-xs);
@@ -2111,7 +2115,6 @@ a.tag {
   color: var(--marigold-600);
 }
 .dcard__foot {
-  margin-top: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2610,6 +2613,27 @@ a.tag {
   font-size: var(--fs-md);
   margin: 0;
 }
+.filters__body {
+  display: grid;
+  gap: 1rem;
+}
+/* Phone-only disclosure for long filter panels (Doctors) */
+.filters__toggle {
+  display: none;
+}
+.filters__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--teal-600);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
 .listing__bar {
   display: flex;
   justify-content: space-between;
@@ -2636,6 +2660,48 @@ a.tag {
   }
   .filters {
     position: static;
+  }
+  .filters--fold {
+    padding: 0;
+    gap: 0;
+  }
+  .filters--fold h2 {
+    display: none;
+  }
+  .filters--fold .filters__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 52px;
+    padding: 0.85rem 1.1rem;
+    border: 0;
+    border-radius: var(--r-md);
+    background: none;
+    font: 600 var(--fs-sm) / 1.2 var(--font-body);
+    color: var(--teal-900);
+    text-align: left;
+    cursor: pointer;
+  }
+  .filters--fold .filters__toggle svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--teal-600);
+  }
+  .filters--fold .filters__chev {
+    margin-left: auto;
+    transition: transform 0.2s ease;
+  }
+  .filters--open .filters__chev {
+    transform: rotate(180deg);
+  }
+  .filters--fold .filters__body {
+    display: none;
+    padding: 0.25rem 1.1rem 1.1rem;
+  }
+  .filters--open .filters__body {
+    display: grid;
   }
 }
 

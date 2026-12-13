@@ -55,7 +55,7 @@ export function DoctorCard({ d }) {
         <Avatar name={d.name} />
         <div>
           <h3>{d.name}</h3>
-          <p className="dcard__pos">{d.position}</p>
+          {d.position && <p className="dcard__pos">{d.position}</p>}
         </div>
       </div>
       <div className="dcard__meta">

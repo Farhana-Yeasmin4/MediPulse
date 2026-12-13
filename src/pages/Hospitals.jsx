@@ -66,11 +66,13 @@ export default function Hospitals() {
               <label htmlFor="h-spec">Specialty</label>
               <select id="h-spec" className="select" value={specialty} onChange={(e) => set('specialty', e.target.value)}>
                 <option value="">All specialties</option>
-                {specialties.map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.name}
-                  </option>
-                ))}
+                {specialties
+                  .filter((s) => hospitals.some((h) => h.specialties.includes(s.slug)))
+                  .map((s) => (
+                    <option key={s.slug} value={s.slug}>
+                      {s.name}
+                    </option>
+                  ))}
               </select>
             </div>
             <div className="field">
