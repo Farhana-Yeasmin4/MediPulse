@@ -22,5 +22,5 @@ export const specialtyName = (slug) => specialties.find((s) => s.slug === slug)?
 // Wide (1600px) version of the specialty photo for page banners; null when a specialty has no photo.
 export const specialtyBanner = (slug) => {
   const s = specialties.find((x) => x.slug === slug);
-  return s?.image ? { src: asset(`/images/specialties/wide/${slug}.jpg`), position: s.position } : null;
+  return s?.image ? { src: asset(`/images/specialties/wide/${slug}.webp`), position: s.position } : null;
 };

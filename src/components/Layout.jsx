@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useMatch } from 'react-router-dom';
 import { ChevronDown, Clock, Mail, MapPin, Menu, Phone, Search, X } from 'lucide-react';
 import { nav, site, whatsappLink } from '../data/site';
@@ -219,14 +219,38 @@ function ScrollToTop() {
   return null;
 }
 
+// Browser-tab title: each page's own headline, so tabs and search results can be told apart.
+const SITE = 'MediPulse Worldwide';
+const HOME_TITLE = `${SITE} | Treatment abroad from Bangladesh`;
+function PageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const main = document.getElementById('main');
+    const update = () => {
+      const h1 = main?.querySelector('h1')?.textContent.trim();
+      document.title = pathname === '/' || !h1 ? HOME_TITLE : `${h1} | ${SITE}`;
+      return Boolean(h1);
+    };
+    if (update() || !main) return undefined;
+    // Pages load on demand, so the headline can arrive a moment after the route changes.
+    const watch = new MutationObserver(() => update() && watch.disconnect());
+    watch.observe(main, { childList: true, subtree: true });
+    return () => watch.disconnect();
+  }, [pathname]);
+  return null;
+}
+
 export default function Layout() {
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
       <ScrollToTop />
+      <PageTitle />
       <Header />
       <main id="main">
-        <Outlet />
+        <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <a className="wa-float" href={whatsappLink('Hello MediPulse, I need help with treatment abroad.')} target="_blank" rel="noreferrer" aria-label="Chat with MediPulse on WhatsApp">

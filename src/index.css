@@ -15,9 +15,16 @@
   --ink-soft: #4b625f;
   --line: #d3e1dd;
   --marigold: #e9a23b;
-  --marigold-600: #c98415;
+  --marigold-600: #8f5d0d;
   --marigold-50: #fbf0dc;
-  --wa: #1f9e5a;
+  --wa: #16803f;
+  --wa-hover: #116a33;
+
+  /* Text on the dark teal surfaces (hero, footer, help tiles), brightest to faintest */
+  --on-dark: #d7e8e3;
+  --on-dark-muted: #bcd6cf;
+  --on-dark-soft: #a9c7c0;
+  --on-dark-faint: #8fb3aa;
   --danger: #b3412e;
 
   --font-display: 'Poppins', 'Segoe UI', system-ui, sans-serif;
@@ -82,6 +89,7 @@ h4 {
   font-weight: 600;
   letter-spacing: 0;
   color: var(--teal-900);
+  text-wrap: balance;
 }
 
 h1 {
@@ -108,6 +116,10 @@ h4 {
 
 p {
   margin: 0 0 1em;
+}
+p,
+blockquote {
+  text-wrap: pretty;
 }
 
 .bn {
@@ -226,7 +238,7 @@ p {
   color: #fff;
 }
 .btn--wa:hover {
-  background: #188a4d;
+  background: var(--wa-hover);
 }
 .btn--block {
   width: 100%;
@@ -320,8 +332,8 @@ p {
   display: block;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 0.68rem;
-  letter-spacing: 0.01em;
+  font-size: 0.72rem;
+  letter-spacing: -0.005em;
   color: var(--ink-soft);
   margin-top: 3px;
 }
@@ -680,7 +692,7 @@ p {
 }
 .section--dark {
   background: var(--teal-800);
-  color: #d7e8e3;
+  color: var(--on-dark);
 }
 .section--dark h2,
 .section--dark h3 {
@@ -688,7 +700,7 @@ p {
 }
 .section--dark .muted,
 .section--dark .lede {
-  color: #a9c7c0;
+  color: var(--on-dark-soft);
 }
 .section__head {
   display: flex;
@@ -713,7 +725,7 @@ p {
   color: var(--ink-soft);
 }
 .section--dark .section__head p {
-  color: #a9c7c0;
+  color: var(--on-dark-soft);
 }
 @media (max-width: 900px) {
   .section__head {
@@ -739,10 +751,8 @@ p {
    Hero
    ========================================================================== */
 .hero {
-  background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(233, 162, 59, 0.16), transparent 60%),
-    linear-gradient(180deg, var(--teal-800) 0%, var(--teal-900) 100%);
-  color: #d7e8e3;
+  background: linear-gradient(180deg, var(--teal-800) 0%, var(--teal-900) 100%);
+  color: var(--on-dark);
   padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(5rem, 4rem + 4vw, 7rem);
   position: relative;
 }
@@ -764,7 +774,7 @@ p {
   font-size: 1.15rem;
   line-height: 1.45;
   max-width: 34ch;
-  color: var(--marigold);
+  color: #c9cecc;
   margin-bottom: 0;
 }
 .hero__actions {
@@ -790,7 +800,7 @@ p {
 }
 .hero__trust span {
   font-size: var(--fs-xs);
-  color: #a9c7c0;
+  color: var(--on-dark-soft);
 }
 
 /* Hero background videos (HeroScene.jsx) */
@@ -839,7 +849,7 @@ p {
   gap: 6px;
 }
 .scene__step {
-  padding: 12px 0;
+  padding: 16px 0;
   background: none;
   border: 0;
   cursor: pointer;
@@ -868,7 +878,7 @@ p {
 .scene__caption {
   margin: 0;
   font-size: var(--fs-sm);
-  color: #d7e8e3;
+  color: var(--on-dark);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -938,7 +948,7 @@ p {
 .consult__head p {
   margin: 0;
   font-size: var(--fs-sm);
-  color: #d3e6e1;
+  color: var(--on-dark);
 }
 .consult__fields {
   display: grid;
@@ -956,7 +966,7 @@ p {
   flex-wrap: wrap;
   gap: 0.4rem 1.1rem;
   font-size: var(--fs-xs);
-  color: #d3e6e1;
+  color: var(--on-dark);
 }
 .consult__assure li {
   display: flex;
@@ -969,7 +979,7 @@ p {
   color: #9fd9c3;
 }
 .consult .field label {
-  color: #d3e6e1;
+  color: var(--on-dark);
 }
 .consult .input {
   color: #fff;
@@ -977,11 +987,12 @@ p {
   border-color: rgba(255, 255, 255, 0.25);
 }
 .consult .input::placeholder {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.74);
 }
 .consult .input:focus {
   background-color: rgba(255, 255, 255, 0.18);
   border-color: var(--marigold);
+  box-shadow: 0 0 0 3px rgba(233, 162, 59, 0.4);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .consult {
@@ -1020,12 +1031,18 @@ p {
   width: 100%;
   transition: border-color 0.15s, background-color 0.15s;
 }
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
 .input:focus,
 .select:focus,
 .textarea:focus {
   outline: none;
   border-color: var(--teal-600);
   background-color: var(--paper);
+  box-shadow: 0 0 0 3px rgba(31, 107, 97, 0.22);
 }
 .textarea {
   min-height: 110px;
@@ -1241,7 +1258,7 @@ p {
   flex-wrap: wrap;
   gap: 0.25rem 1rem;
   font-size: var(--fs-xs);
-  color: #d7e8e3;
+  color: var(--on-dark);
 }
 .dest__meta span {
   display: inline-flex;
@@ -1351,7 +1368,7 @@ p {
   content: 'Lowest';
   display: inline-block;
   margin-left: 0.4rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   background: var(--marigold-50);
   color: var(--marigold-600);
@@ -1360,7 +1377,8 @@ p {
   vertical-align: 1px;
 }
 .price-table .na {
-  color: #9ab0ac;
+  color: var(--ink-soft);
+  font-style: italic;
 }
 
 /* ==========================================================================
@@ -1450,7 +1468,7 @@ p {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
   color: var(--teal-800);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
 }
@@ -1500,10 +1518,8 @@ p {
   gap: 1.25rem 1.5rem;
   padding: 1.4rem 1.6rem;
   border-radius: var(--r-md);
-  background:
-    radial-gradient(600px 200px at 100% 0%, rgba(233, 162, 59, 0.18), transparent 70%),
-    linear-gradient(135deg, var(--teal-800), var(--teal-900));
-  color: #d7e8e3;
+  background: linear-gradient(135deg, var(--teal-800), var(--teal-900));
+  color: var(--on-dark);
 }
 .spec-help__icon {
   display: grid;
@@ -1531,7 +1547,7 @@ p {
 .spec-help p {
   margin: 0;
   font-size: var(--fs-sm);
-  color: #bcd6cf;
+  color: var(--on-dark-muted);
   max-width: 56ch;
 }
 .spec-help__actions {
@@ -1695,7 +1711,7 @@ p {
   .spec__count {
     top: 0.55rem;
     left: 0.55rem;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -1819,13 +1835,13 @@ p {
   font: inherit;
   font-weight: 600;
   font-size: 1.05rem;
-  background: linear-gradient(to top, rgba(6, 30, 27, 0.7), rgba(6, 30, 27, 0) 45%);
+  background: linear-gradient(to top, rgba(6, 30, 27, 0.88), rgba(6, 30, 27, 0.55) 22%, rgba(6, 30, 27, 0) 55%);
 }
 .how-video__play small {
   display: block;
   font-weight: 500;
   font-size: 0.82rem;
-  opacity: 0.85;
+  color: var(--on-dark);
 }
 .how-video__icon {
   display: grid;
@@ -1907,7 +1923,7 @@ p {
 .route p {
   font-size: var(--fs-sm);
   margin: 0;
-  color: #a9c7c0;
+  color: var(--on-dark-soft);
 }
 .section--white .route li::after,
 .route--light li::after {
@@ -1998,7 +2014,7 @@ p {
   gap: 0.35rem;
 }
 .badge {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   background: var(--paper);
   color: var(--teal-800);
@@ -2084,6 +2100,11 @@ p {
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   white-space: nowrap;
+}
+/* Tags that are links get a little more room so they're easy to tap */
+a.tag {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
 }
 .tag--gold {
   background: var(--marigold-50);
@@ -2508,7 +2529,7 @@ p {
    ========================================================================== */
 .page-hero {
   background: var(--teal-800);
-  color: #bcd6cf;
+  color: var(--on-dark-muted);
   padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
 }
 .page-hero h1 {
@@ -2547,7 +2568,7 @@ p {
   z-index: 2;
 }
 .page-hero--image .crumbs {
-  color: #a9c7c0;
+  color: var(--on-dark-soft);
 }
 @media (max-width: 700px) {
   .page-hero--image::before {
@@ -2560,7 +2581,7 @@ p {
   gap: 0.4rem;
   font-size: var(--fs-xs);
   margin-bottom: 1rem;
-  color: #8fb3aa;
+  color: var(--on-dark-faint);
 }
 .crumbs a {
   text-decoration: none;
@@ -2597,6 +2618,10 @@ p {
   margin-bottom: 1.25rem;
   font-size: var(--fs-sm);
   color: var(--ink-soft);
+}
+/* Holds the page height while a page's code downloads, so the footer doesn't jump up */
+.page-loading {
+  min-height: 70vh;
 }
 .empty {
   background: var(--paper);
@@ -2968,7 +2993,7 @@ p {
 }
 .calc__result {
   background: var(--teal-800);
-  color: #d7e8e3;
+  color: var(--on-dark);
   border-radius: var(--r-lg);
   padding: 1.75rem;
   position: sticky;
@@ -3171,7 +3196,7 @@ p {
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
 }
 .wa-float:hover {
-  background: #188a4d;
+  background: var(--wa-hover);
 }
 .wa-float svg {
   width: 24px;
@@ -3191,7 +3216,7 @@ p {
    ========================================================================== */
 .footer {
   background: var(--teal-900);
-  color: #a9c7c0;
+  color: var(--on-dark-soft);
   padding: 4rem 0 2rem;
   font-size: var(--fs-sm);
 }
@@ -3308,7 +3333,7 @@ p {
   }
 }
 .footer .brand__sub {
-  color: #8fb3aa;
+  color: var(--on-dark-faint);
 }
 
 /* ==========================================================================

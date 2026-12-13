@@ -13,6 +13,7 @@ export default function Blog() {
         crumbs={[{ label: 'Patient guides' }]}
       />
       <section className="section">
+        <h2 className="sr-only">All guides</h2>
         <div className="container post-grid">
           {posts.map((p) => (
             <Link key={p.slug} to={`/blog/${p.slug}`} className="post">

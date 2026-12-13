@@ -1,30 +1,33 @@
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import { QuoteProvider } from './components/QuoteContext';
 import Home from './pages/Home';
-import Treatments from './pages/Treatments';
-import TreatmentDetail from './pages/TreatmentDetail';
-import Hospitals from './pages/Hospitals';
-import HospitalDetail from './pages/HospitalDetail';
-import Doctors from './pages/Doctors';
-import DoctorDetail from './pages/DoctorDetail';
-import Destination from './pages/Destination';
-import Visa from './pages/Visa';
-import VisaChecklist from './pages/VisaChecklist';
-import Checkups from './pages/Checkups';
-import Telemedicine from './pages/Telemedicine';
-import CostCalculator from './pages/CostCalculator';
-import AirAmbulance from './pages/AirAmbulance';
-import Track from './pages/Track';
-import HowItWorks from './pages/HowItWorks';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import Partner from './pages/Partner';
-import FaqPage from './pages/FaqPage';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import SignUp from './pages/SignUp';
-import NotFound from './pages/NotFound';
+
+// Home ships with the first load; every other page downloads when it is opened.
+const Treatments = lazy(() => import('./pages/Treatments'));
+const TreatmentDetail = lazy(() => import('./pages/TreatmentDetail'));
+const Hospitals = lazy(() => import('./pages/Hospitals'));
+const HospitalDetail = lazy(() => import('./pages/HospitalDetail'));
+const Doctors = lazy(() => import('./pages/Doctors'));
+const DoctorDetail = lazy(() => import('./pages/DoctorDetail'));
+const Destination = lazy(() => import('./pages/Destination'));
+const Visa = lazy(() => import('./pages/Visa'));
+const VisaChecklist = lazy(() => import('./pages/VisaChecklist'));
+const Checkups = lazy(() => import('./pages/Checkups'));
+const Telemedicine = lazy(() => import('./pages/Telemedicine'));
+const CostCalculator = lazy(() => import('./pages/CostCalculator'));
+const AirAmbulance = lazy(() => import('./pages/AirAmbulance'));
+const Track = lazy(() => import('./pages/Track'));
+const HowItWorks = lazy(() => import('./pages/HowItWorks'));
+const About = lazy(() => import('./pages/About'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Partner = lazy(() => import('./pages/Partner'));
+const FaqPage = lazy(() => import('./pages/FaqPage'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const SignUp = lazy(() => import('./pages/SignUp'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   return (

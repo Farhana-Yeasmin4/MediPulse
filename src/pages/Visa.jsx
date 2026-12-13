@@ -28,6 +28,7 @@ export default function Visa() {
       />
       <section className="section">
         <div className="container">
+          <h2 className="sr-only">How we help with your visa</h2>
           <ul className="svc-list" style={{ marginBottom: '4rem' }}>
             {steps.map((s) => (
               <li key={s.title}>

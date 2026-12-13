@@ -12,6 +12,7 @@ export default function HowItWorks() {
       />
       <section className="section section--white">
         <div className="container">
+          <h2 className="sr-only">The steps, from reports to recovery</h2>
           <ol className="route route--light">
             {journey.map((s) => (
               <li key={s.title}>

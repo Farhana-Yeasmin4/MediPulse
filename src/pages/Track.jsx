@@ -46,6 +46,7 @@ export default function Track() {
       />
       <section className="section">
         <div className="container" style={{ maxWidth: 880 }}>
+          <h2 className="sr-only">Your case</h2>
           <form className="form-card" onSubmit={lookup} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-end', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
             <div className="field" style={{ flex: '1 1 240px' }}>
               <label htmlFor="case-id">Case ID</label>

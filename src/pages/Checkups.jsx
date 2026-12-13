@@ -18,6 +18,7 @@ export default function Checkups() {
       />
       <section className="section">
         <div className="container">
+          <h2 className="sr-only">Check-up packages</h2>
           <div className="pkg-grid">
             {checkups.map((p) => (
               <article key={p.name} className={`pkg${p.featured ? ' pkg--featured' : ''}`}>

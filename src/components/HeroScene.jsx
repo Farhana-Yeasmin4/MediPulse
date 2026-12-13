@@ -5,10 +5,12 @@ import { asset } from '../asset';
   Hero background: two muted videos that play one after the other and crossfade,
   then start again. Videos are from Pexels (free for commercial use).
   The progress bars follow each video's real length.
+  Only the first video loads with the page; the next one starts loading once the
+  first can play, so a phone on mobile data isn't downloading both at once.
 */
 const SLIDES = [
-  { src: asset('/videos/hero-1.mp4'), caption: 'Specialists who take time to explain your care', position: '50% 40%', speed: 1.05 },
-  { src: asset('/videos/hero-2.mp4'), caption: 'Support at every step, from ambulance to hospital bed', position: '50% 50%', speed: 1.4 },
+  { src: asset('/videos/hero-1.mp4'), poster: asset('/images/hero-1-poster.jpg'), caption: 'Specialists who take time to explain your care', position: '50% 40%', speed: 1.05 },
+  { src: asset('/videos/hero-2.mp4'), poster: asset('/images/hero-2-poster.jpg'), caption: 'Support at every step, from ambulance to hospital bed', position: '50% 50%', speed: 1.4 },
 ];
 const FALLBACK_MS = 8000;
 // Each slide's speed: a little faster than recorded so the scenes don't drag.
@@ -17,6 +19,7 @@ export default function HeroScene() {
   const [[index, prev], setSlide] = useState([0, -1]);
   const [durations, setDurations] = useState({});
   const [reduced, setReduced] = useState(false);
+  const [warm, setWarm] = useState(false); // first video ready: start loading the rest
   const videos = useRef([]);
 
   const go = (i) => setSlide(([cur]) => (i === cur ? [cur, -1] : [i, cur]));
@@ -49,6 +52,13 @@ export default function HeroScene() {
     return () => clearTimeout(id);
   }, [index, prev, reduced]);
 
+  useEffect(() => {
+    if (!warm) return;
+    videos.current.forEach((v) => {
+      if (v && v.readyState === 0) v.load();
+    });
+  }, [warm]);
+
   const ms = durations[index] ?? FALLBACK_MS;
 
   return (
@@ -63,7 +73,9 @@ export default function HeroScene() {
             src={s.src}
             muted
             playsInline
-            preload="auto"
+            poster={s.poster}
+            preload={i === 0 || warm ? 'auto' : 'none'}
+            onCanPlayThrough={() => i === 0 && setWarm(true)}
             tabIndex={-1}
             onLoadedMetadata={(e) => {
               e.currentTarget.playbackRate = s.speed;
